@@ -1,0 +1,108 @@
+body {
+    background-color: beige;
+}
+
+/*shelf*/
+#shelves div .books {
+    writing-mode: vertical-lr;
+    height: 500px;
+    text-align: center;
+}
+
+#shelves div .shelfBase {
+    width: 100%;
+    height: 50px;
+    background-color: brown;
+}
+
+#bookInfo {
+    background-color: yellow;
+    font-family: 'Brush Script MT', cursive;
+    text-align: center;
+
+    position: relative;
+
+    width: 250px;
+    /* height: 200px; */
+
+    display: none;
+}
+
+.hiddenRow {
+    display: none;
+}
+
+/*form*/
+#newBookForm {
+    position: relative;
+    bottom: 40px;
+
+    background-color: yellow;
+    font-family: 'Brush Script MT', cursive;
+
+    width: 400px;
+    height: 390px;
+
+    text-align: center;
+}
+
+#newBookForm input, select, button, textarea {
+    font-family: 'Brush Script MT', cursive;
+    font-size: large;
+
+    background-color: rgb(250, 250, 69);
+
+    border: 0px;
+}
+
+#newBookForm button {
+    margin: 5px;
+    background-color: rgb(236, 236, 21);
+    border: 1px dashed black;
+}
+
+/*Star Rating: https://dev.to/alvaromontoro/single-html-element-star-rating-component-205l*/
+#bookInfo .stars {
+    background-color: yellow;
+}
+
+.stars {
+    --size: 1rem;
+    --mask: conic-gradient(from -18deg at 61% 34.5%, #0000 108deg, #000 0) 00 / var(--size) var(--size),
+        conic-gradient(from 270deg at 39% 34.5%, #0000 108deg, #000 0) 0 0 / var(--size) var(--size),
+        conic-gradient(from 54deg at 68% 56%, #0000 108deg, #000 0) 0 0 / var(--size) var(--size),
+        conic-gradient(from 198deg at 32% 56%, #0000 108deg, #000 0) 0 0 / var(--size) var(--size),
+        conic-gradient(from 126deg at 50% 69%, #0000 108deg, #000 0) 0 0 / var(--size) var(--size);
+    --background: linear-gradient(90deg, #000000 calc(var(--size) * var(--val)), #ddd 0);
+    height: var(--size);
+    width: calc(5 * var(--size));
+    appearance: none;
+    border: 0;
+}
+
+/* Chrome and Safari */
+.stars::-webkit-slider-runnable-track {
+  height: 100%;
+  mask: var(--mask);
+  mask-composite: intersect;
+  background: var(--background);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.stars::-webkit-slider-thumb {
+    opacity: 0;
+}
+
+/* Firefox */
+.stars::-moz-range-track {
+  height: 100%;
+  mask: var(--mask);
+  mask-composite: intersect;
+  background: var(--bg);
+  print-color-adjust: exact;
+}
+
+.stars::-moz-range-thumb {
+    opacity: 0;
+}

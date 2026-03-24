@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Reading Tracker</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="icon" type="image/x-icon" href="stack-of-books.png">
+
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pygal/2.4.0/pygal-tooltips.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/pouchdb@7.2.1/dist/pouchdb.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    </head>
+    <body>
+        <div id="shelves">
+            <div class="shelf" id="shelf1">
+                <table class="books"></table>
+                <table class="shelfBase"></table>
+            </div>
+        </div>
+        
+
+        <form id="newBookForm">
+            <button type="submit">Add to bookshelf</button>
+            
+            <br/>
+            <fieldset>
+                <legend>Required Information</legend>
+                <label>Title:</label>
+                <input type="text" name="title" id="title" required>
+
+                |
+
+                <label>Author:</label>
+                <input type="text" name="author" id="author" require>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Optional Information</legend>
+                    <label for="genre-dropdown">Genre:</label> <!--genre-->
+                    <select id="genre-dropdown">
+                        <option value="Other">Other</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                        <option value="Historical Fiction">Historical Fiction</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Romance">Romance</option>
+                    </select>
+
+                    |
+
+                    <label>Pages:</label>
+                    <input type="text" name="pages" id="pages" placeholder="e.g. 100"> <br/>
+
+                    <label>Dates:</label>
+                    <input type="date" name="started" id="started"> 
+                    -
+                    <input type="date" name="finished" id="finished">
+            </fieldset>
+            <fieldset>
+                <legend>Rating</legend>
+
+                <label>Rating:</label>
+                <input type="range" min="0.5" max="5" step="0.5" value="0.5" style="--val: 0.5" oninput="this.style='--val:'+this.value" class="stars" id="stars">
+                
+                <br/>
+                <label>Review:</label> <br/>
+                <textarea name="review" id="review" rows="5" cols="50"></textarea>
+            </fieldset>
+        </form>
+        
+        <div id="bookInfo" onclick="hide(this)"> <!--after form so that it doesn't get drawn over-->
+            test
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
